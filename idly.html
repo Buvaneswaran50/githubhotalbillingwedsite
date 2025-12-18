@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chola Chettinad mess - Billing</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="poratta.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Chola Chettinade</h1>
+        <p>Restaurant Billing &amp; Menu Management</p>
+      </div>
+      <nav class="top-nav">
+        <button class="nav-btn active" data-view="billing-view">Billing</button>
+        <button class="nav-btn" data-view="report-view">Monthly Report</button>
+        <button class="nav-btn" data-view="manage-menu-view">Manage Menu</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- Billing / Menu & Cart -->
+      <section id="billing-view" class="view-section active">
+        <div class="billing-layout">
+          <!-- Menu grid -->
+          <section class="menu-section">
+            <h2>Menu</h2>
+            <div id="menu-grid" class="menu-grid">
+              <!-- Menu cards rendered by JS -->
+            </div>
+          </section>
+
+          <!-- Cart & Bill -->
+          <aside class="cart-section">
+            <h2>Cart &amp; Bill</h2>
+            <div id="bill-info" class="bill-info">
+              <div class="bill-meta">
+                <div>Bill No: <span id="bill-number">-</span></div>
+                <div>Date: <span id="bill-date">-</span></div>
+              </div>
+            </div>
+            <div class="cart-table-wrapper">
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="cart-body">
+                  <!-- Cart rows rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="totals">
+              <div class="totals-row">
+                <span>Sub Total</span>
+                <span id="subtotal-amount">₹0.00</span>
+              </div>
+              <div class="totals-row">
+                <span>Tax</span>
+                <span id="tax-amount">₹0.00</span>
+              </div>
+              <div class="totals-row grand">
+                <span>Grand Total</span>
+                <span id="grand-total-amount">₹0.00</span>
+              </div>
+            </div>
+            <div class="cart-actions">
+              <button id="clear-cart-btn" class="btn secondary">
+                Clear Cart
+              </button>
+              <button id="print-bill-btn" class="btn">
+                Print Bill
+              </button>
+              <button id="pay-now-btn" class="btn primary">
+                Pay Now (QR)
+              </button>
+            </div>
+
+            <!-- Hidden printable bill -->
+            <section id="printable-bill" class="printable-bill">
+              <h2>Chola Chettinade</h2>
+              <p>Bill No: <span id="print-bill-number"></span></p>
+              <p>Date: <span id="print-bill-date"></span></p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="print-bill-body"></tbody>
+              </table>
+              <div class="print-totals">
+                <div>
+                  Sub Total: <span id="print-subtotal"></span>
+                </div>
+                <div>Tax: <span id="print-tax"></span></div>
+                <div class="grand">
+                  Grand Total: <span id="print-grand-total"></span>
+                </div>
+              </div>
+              <p class="thanks">Thank you! Visit Again.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Monthly Report -->
+      <section id="report-view" class="view-section">
+        <header class="section-header">
+          <h2>Monthly Sales Report</h2>
+          <div class="report-filters">
+            <label>
+              Month
+              <select id="report-month"></select>
+            </label>
+            <label>
+              Year
+              <select id="report-year"></select>
+            </label>
+            <button id="load-report-btn" class="btn">Load Report</button>
+          </div>
+        </header>
+        <div class="report-content">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>Bill No</th>
+                <th>Date &amp; Time</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="report-body">
+              <!-- Report rows rendered by JS -->
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Total Sales for Month</td>
+                <td id="report-month-total">₹0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- Manage Menu -->
+      <section id="manage-menu-view" class="view-section">
+        <header class="section-header">
+          <h2>Manage Menu</h2>
+        </header>
+        <div class="manage-layout">
+          <section class="menu-table-section">
+            <table class="manage-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Image</th>
+                  <th>Available</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manage-menu-body">
+                <!-- Menu management rows rendered by JS -->
+              </tbody>
+            </table>
+          </section>
+          <aside class="menu-form-section">
+            <h3 id="menu-form-title">Add Menu Item</h3>
+            <form id="menu-form">
+              <input type="hidden" id="menu-id" />
+              <div class="form-group">
+                <label for="menu-name">Name</label>
+                <input id="menu-name" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="menu-price">Price (₹)</label>
+                <input
+                  id="menu-price"
+                  type="number"
+                  min="0"
+                  step="1"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="menu-image">Image file name</label>
+                <input
+                  id="menu-image"
+                  type="text"
+                  placeholder="e.g. poratta.jpg"
+                />
+              </div>
+              <div class="form-group checkbox-group">
+                <label>
+                  <input id="menu-available" type="checkbox" checked />
+                  Available
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save Item</button>
+                <button type="button" id="menu-form-reset" class="btn">
+                  Clear
+                </button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pay Now Modal -->
+    <div id="pay-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <h2>Scan &amp; Pay</h2>
+        <p>Total Amount: <span id="pay-modal-amount">₹0.00</span></p>
+        <div class="qr-wrapper">
+          <img
+            id="pay-qr-image"
+            src="QR chola.jpg"
+            alt="QR Code for payment"
+          />
+        </div>
+        <p class="upi-id">UPI ID: paytm.s1kmc08@pty</p>
+        <div class="modal-actions">
+          <button id="pay-modal-close" class="btn secondary">Close</button>
+          <button id="pay-modal-confirm" class="btn primary">
+            Payment Received
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="dosa.js"></script>
+  </body>
+  </html>
+
+
